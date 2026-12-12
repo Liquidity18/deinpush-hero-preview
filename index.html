@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeinPush Hero – Animation</title>
+<meta name="claude:search" content="Interaktive Vorschau von Header und Hero einer Social-Media-Wachstumsseite auf dunkelblauem Raster. Die Plattform im Titel wechselt animiert, das passende Plattform-Icon im Hintergrund leuchtet auf und ein Lichtstrahl läuft zur Eingabekarte. Unten rechts lassen sich verschiedene Text- und Effekt-Animationen umschalten.">
+<style>
+@font-face{font-family:'STK Bureau Serif';src:url(STKBureauSerif-Regular.woff2) format('woff2')}
+@font-face{font-family:'STK Bureau Sans';src:url(STKBureauSans-Regular.woff2) format('woff2')}
+:root{color-scheme:light;--navy:#010343;--sky:#8FD0FF;--blue:#0077FF;--mut:#647DD7}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font:16px/1.4 'STK Bureau Sans',Inter,system-ui,sans-serif;color:#1C1C28;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{width:100%;display:flex;justify-content:center;padding:0 0 40px}
+.stage{width:1440px;transform-origin:top center;flex:none}
+header{height:100px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:16px}
+header nav{display:flex;gap:28px;align-items:center}
+header nav:first-child{justify-content:flex-end}
+header img{display:block;margin:0 40px}
+header a{color:inherit;text-decoration:none}
+header .cta{background:var(--blue);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px}
+.hero{position:relative;width:1440px;height:780px;border-radius:40px;overflow:hidden;background:var(--navy)}
+.hero>*{position:absolute}
+.bg{left:0;top:0;width:1440px;height:780px}
+.glow{left:50%;top:-260px;width:1000px;height:560px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(79,166,255,.28),transparent);pointer-events:none}
+.fx{left:0;top:0;width:1440px;height:780px;pointer-events:none;overflow:visible}
+.ico{opacity:0;transition:opacity .45s ease,filter .45s ease;filter:drop-shadow(0 0 0 rgba(143,208,255,0))}
+.ico.on{opacity:1;filter:drop-shadow(0 0 14px rgba(143,208,255,.75)) drop-shadow(0 0 32px rgba(79,166,255,.45))}
+.beam{fill:none;stroke:var(--sky);stroke-width:2;stroke-linecap:round;stroke-dasharray:0 100;opacity:0;filter:drop-shadow(0 0 6px #8FD0FF)}
+.beam.run{opacity:1;animation:beam 1.3s cubic-bezier(.6,.05,.3,1) forwards}
+@keyframes beam{0%{stroke-dasharray:0 100;stroke-dashoffset:0}45%{stroke-dasharray:28 100;stroke-dashoffset:-10}100%{stroke-dasharray:14 100;stroke-dashoffset:-100}}
+.track{fill:none;stroke:#233688;stroke-width:1;opacity:0;transition:opacity .4s}
+.track.on{opacity:.9}
+.ring{fill:none;stroke:var(--sky);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.ring.run{animation:ring 1.4s ease-out forwards}
+@keyframes ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.9)}}
+.cell{fill:none;stroke:var(--sky);stroke-width:1;opacity:0;transition:opacity .5s}
+.cell.on{opacity:.55;animation:cellp 1.6s ease-in-out infinite}
+@keyframes cellp{50%{opacity:.25}}
+.mk{transition:fill .3s}
+.mk.flash{animation:mk .9s ease}
+@keyframes mk{30%{fill:#fff;filter:drop-shadow(0 0 6px #8FD0FF)}}
+.badge{left:0;right:0;top:76px;display:flex;justify-content:center}
+.badge span{display:inline-flex;align-items:center;gap:8px;height:28px;border-radius:999px;padding:0 12px 0 8px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(221,239,255,.14);font-size:14px;color:#DDEFFF;text-transform:uppercase;letter-spacing:.2px}
+h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 72px/72px 'STK Bureau Serif',Georgia,serif;letter-spacing:-.6px;color:#fff}
+.word{display:inline-block;position:relative;vertical-align:top;white-space:nowrap;color:#9AD3FF;text-shadow:0 0 28px rgba(79,166,255,.8),0 0 60px rgba(79,166,255,.45);transition:width .55s cubic-bezier(.6,.05,.3,1);text-align:left}
+.word i{font-style:normal;display:inline-block;will-change:transform,filter,opacity}
+.word .caret{display:inline-block;width:3px;height:58px;margin-left:3px;background:#9AD3FF;vertical-align:-6px;animation:blink .9s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.word .sweep{position:absolute;top:6px;bottom:2px;width:26px;background:linear-gradient(90deg,transparent,#fff,transparent);filter:blur(4px);opacity:0}
+.sub{left:240px;width:960px;top:304px;margin:0;text-align:center;font-size:18px;line-height:28px;color:#DDEFFF}
+.sub u{text-decoration:none;border-bottom:1.5px solid #4FA6FF;padding-bottom:2px}
+</style>
+<div class="wrap"><div class="stage" id="stage">
+<header>
+  <nav><a href="#">Analysen</a><a href="#">Inhalte &amp; Planung</a></nav>
+  <img src="deinpush-logo.svg" width="175" height="40" alt="deinpush">
+  <nav><a href="#">Bewertungen</a><a href="#">Ergebnisse</a><a class="cta" href="#">Jetzt starten</a></nav>
+</header>
+<section class="hero" id="hero">
+  <img class="bg" src="bg-grid-780.svg" alt="">
+  <div class="glow"></div>
+  <svg class="fx" viewBox="0 0 1440 780" id="fx">
+    <defs>
+      <path id="twp" d="M6.48231 2.97913L3.2085 6.25294V18.0387H7.13707V21.3125L10.4109 18.0387H13.0299L18.9228 12.1458V2.97913H6.48231ZM17.6133 11.491L14.9942 14.1101H12.3752L10.0835 16.4017V14.1101H7.13707V4.28865H17.6133V11.491Z"/>
+    </defs>
+    <!-- Twitch ghost (fehlte im Raster) -->
+    <g transform="translate(1292 543) scale(2.6)" fill="none" stroke="#001260" stroke-width=".77" stroke-linejoin="round"><use href="#twp"/><path d="M15.649 6.58H14.339V10.509H15.649Z M12.048 6.58H10.738V10.509H12.048Z"/></g>
+    <!-- Spuren + Strahlen -->
+    <g id="tracks"></g>
+    <!-- Zellen -->
+    <g id="cells"></g>
+    <!-- leuchtende Icons -->
+    <g class="ico" data-p="Instagram"><rect x="201.2" y="81.2" width="77.5" height="77.5" rx="21.7" fill="#8FD0FF"/><circle cx="240" cy="120" r="17" fill="none" stroke="#010343" stroke-width="5.5"/><circle cx="260.2" cy="99.8" r="3.6" fill="#010343"/></g>
+    <g class="ico" data-p="TikTok"><path fill="#8FD0FF" d="M1207.51 81.5H1220.34C1221.13 85.7464 1223.19 89.6538 1226.25 92.708C1229.3 95.7623 1233.21 97.8203 1237.45 98.6111V111.444C1231.4 111.278 1225.49 109.507 1220.34 106.311V132.833C1220.34 137.91 1218.84 142.872 1216.02 147.093C1213.2 151.314 1209.19 154.604 1204.5 156.546C1199.81 158.489 1194.65 158.997 1189.67 158.007C1184.69 157.016 1180.12 154.572 1176.53 150.982C1172.94 147.393 1170.49 142.819 1169.5 137.841C1168.51 132.862 1169.02 127.701 1170.96 123.011C1172.91 118.321 1176.19 114.313 1180.42 111.492C1184.64 108.672 1189.6 107.167 1194.68 107.167V120.856C1192.35 121.022 1190.12 121.864 1188.27 123.277C1186.42 124.69 1185.01 126.613 1184.24 128.811C1183.46 131.009 1183.34 133.386 1183.9 135.651C1184.45 137.915 1185.65 139.969 1187.36 141.559C1189.06 143.15 1191.19 144.209 1193.49 144.606C1195.79 145.003 1198.15 144.721 1200.29 143.794C1202.43 142.868 1204.25 141.337 1205.53 139.39C1206.82 137.443 1207.5 135.165 1207.51 132.833V81.5Z"/></g>
+    <g class="ico" data-p="Facebook"><path fill="#8FD0FF" d="M258.2 612.4H247C235.1 612.4 227.4 620.1 227.4 632V644.6H214.8V660H227.4V707.6H242.8V660H255.4L258.2 644.6H242.8V633.4C242.8 631.02 244.62 629.2 247 629.2H258.2V612.4Z"/></g>
+    <g class="ico" data-p="YouTube"><path fill="#8FD0FF" d="M1174.12 629.358H1225.88C1235.86 629.358 1244 637.529 1244 647.516V672.484C1244 682.471 1235.86 690.642 1225.88 690.642H1174.12C1164.14 690.642 1156 682.471 1156 672.484V647.516C1156 637.529 1164.14 629.358 1174.12 629.358Z"/><path fill="#010343" d="M1192.06 646.949L1213.62 660L1192.06 673.051Z"/></g>
+    <g class="ico" data-p="Twitch"><g transform="translate(1292 543) scale(2.6)" fill="#8FD0FF"><use href="#twp"/><path d="M15.649 6.58H14.339V10.509H15.649Z M12.048 6.58H10.738V10.509H12.048Z"/></g></g>
+    <g id="rings"></g>
+    <!-- Ecken-Marker -->
+    <g id="marks" fill="#00B2FF"></g>
+  </svg>
+  <div class="badge"><span><img src="star-icon.svg" width="16" height="16" alt="">KI-Marketingplattform</span></div>
+  <h1>Wachse auf <span class="word" id="word">TikTok</span><br>mit KI-Tools</h1>
+  <p class="sub">Verbinde dein Konto und starte deinen <u>KI-Workflow</u> für Social Media</p>
+<style>
+.card{left:436px;top:388px;width:568px;height:124px;background:#fff;border-radius:20px;box-shadow:0 30px 70px -30px rgba(0,0,20,.8);font-family:Inter,'STK Bureau Sans',sans-serif}
+.tabs{position:absolute;left:8px;top:8px;width:552px;height:44px;border-radius:12px;background:#F3F4F7;box-shadow:inset 0 0 0 1px #ECEDF2;display:flex;align-items:center;padding:0 4px;gap:4px}
+.pill{position:absolute;top:4px;height:36px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #E4E5EA,0 1px 2px rgba(16,24,40,.06);transition:left .45s cubic-bezier(.6,.05,.3,1),width .45s cubic-bezier(.6,.05,.3,1)}
+.tab{position:relative;z-index:1;display:flex;align-items:center;gap:7px;height:36px;padding:0 9px 0 7px;border:0;background:none;font:400 16px 'STK Bureau Sans',Inter,sans-serif;color:#5D6178;cursor:pointer;border-radius:8px}
+.tab.a{color:#292A29}
+.tab img{display:block}
+.row{position:absolute;left:8px;top:60px;width:552px;height:56px;border-radius:12px;box-shadow:inset 0 0 0 1px #ECEDF2;display:flex;align-items:center;padding:0 4px 0 17px}
+.row input{flex:1;border:0;outline:0;font:400 18px 'STK Bureau Sans',Inter,sans-serif;color:#1C1C28;background:none}
+.row input::placeholder{color:#5D6178}
+.go{display:flex;align-items:center;gap:14px;height:48px;padding:0 8px 0 16px;border:0;border-radius:8px;background:var(--blue);color:#fff;font:400 18px 'STK Bureau Sans',Inter,sans-serif;cursor:pointer}
+.go b{width:32px;height:32px;border-radius:4px;background:rgba(0,0,0,.18);display:grid;place-items:center}
+.ben{left:0;right:0;top:556px;display:flex;justify-content:center;gap:12px;font-size:13px;line-height:20px;color:var(--mut)}
+.ben span{display:flex;align-items:center;gap:4px}
+.sp{left:0;top:0;width:1440px;height:780px;font-size:12px;line-height:16px;pointer-events:none}
+.sp>*{position:absolute;display:block}
+.sp em{font-style:normal;color:var(--mut)}
+</style>
+  <div class="card">
+    <div class="tabs" id="tabs"><span class="pill" id="pill"></span></div>
+    <div class="row"><input id="inp" placeholder="@deinkonto" aria-label="Benutzername"><button class="go">Jetzt wachsen<b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></b></button></div>
+  </div>
+  <div class="ben"><span><img src="lock-slash.svg" width="16" height="16" alt="">Kein Passwort nötig</span><span><img src="flash.svg" width="16" height="16" alt="">In 2 Minuten eingerichtet</span><span><img src="calendar.svg" width="16" height="16" alt="">30 Tage Garantie</span></div>
+  <div class="sp">
+    <img src="dp-tile.svg" width="48" height="48" alt="" style="left:542px;top:602px">
+    <img src="rating-pill.svg" width="72" height="24" alt="" style="left:598px;top:607px">
+    <span style="left:602px;top:639px;color:#fff;white-space:nowrap">1.137 <em>Bewertungen</em></span>
+    <i style="left:715px;top:602px;width:1px;height:48px;background:#001E7A"></i>
+    <img src="avatar-strip.webp" alt="" style="left:727px;top:606px;height:31px;width:auto">
+    <span style="left:727px;top:639px;color:#fff;white-space:nowrap">25.000+ <em>Creator und Marken</em></span>
+  </div>
+</section>
+</div></div>
+
+<style>
+.panel{position:relative;margin:0 auto 40px;max-width:980px;background:#0B1250;color:#DDEFFF;border-radius:16px;padding:12px;box-shadow:0 20px 40px -12px rgba(0,0,30,.6),inset 0 0 0 1px rgba(221,239,255,.14);font:13px Inter,sans-serif;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:flex-start}
+.panel h3{width:100%;margin:0;font:600 13px Inter,sans-serif;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.panel .grp{margin-top:4px}
+.panel .lbl{color:#8FA2E6;margin-bottom:6px}
+.panel .opts{display:flex;flex-wrap:wrap;gap:6px}
+.panel button{min-height:34px;padding:0 11px;border:0;border-radius:9px;background:rgba(255,255,255,.06);color:#DDEFFF;font:500 13px Inter,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(221,239,255,.12)}
+.panel button.a{background:var(--blue);color:#fff;box-shadow:none}
+.panel button:focus-visible{outline:2px solid #8FD0FF;outline-offset:2px}
+.panel .x{min-height:28px;padding:0 9px}
+.panel.min .grp{display:none}
+</style>
+<div class="panel" id="panel">
+  <h3>Hero-Animation <button class="x" id="min">–</button></h3>
+  <div class="grp"><div class="lbl">Textwechsel</div><div class="opts" id="o-text"></div></div>
+  <div class="grp"><div class="lbl">Hintergrund-Effekt</div><div class="opts" id="o-fx"></div></div>
+  <div class="grp"><div class="opts"><button id="pause">Pause</button><button id="next">Nächste Plattform →</button></div></div>
+</div>
+
+<script>
+{
+const P=['TikTok','Instagram','YouTube','Facebook','Twitch'];
+const ORDER=['Instagram','TikTok','Facebook','YouTube','Twitch'];
+const DUR=3400;
+const TEXT=[['blur','Blur-Slide (readme)'],['type','Tippen'],['scramble','Scramble'],['wipe','Wischen + Licht']];
+const FX=[['beam','Lichtstrahl'],['ring','Ring-Puls'],['cell','Raster-Zelle'],['all','Alles'],['none','Nur Icon']];
+const ICON={Instagram:[240,120],TikTok:[1203,120],Facebook:[236,660],YouTube:[1200,660],Twitch:[1320,571]};
+const PATH={
+ Instagram:'M240 160V480H436',
+ TikTok:'M1200 160V480H1004',
+ Facebook:'M240 612V480H436',
+ YouTube:'M1200 628V480H1004',
+ Twitch:'M1292 571H1200V480H1004'};
+const CELL={Instagram:[180,60],TikTok:[1140,60],Facebook:[180,600],YouTube:[1140,600],Twitch:[1260,511]};
+const MK=[[55.5,55.5],[1375.5,55.5],[55.5,715.5],[1375.5,715.5],[415.5,355.5],[1015.5,355.5],[415.5,535.5],[1015.5,535.5],[475.5,595.5],[955.5,595.5]];
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+let st={i:0,text:'blur',fx:'all',paused:false,timer:null,busy:false};
+
+/* scale stage */
+const stage=$('#stage');
+function fit(){const s=Math.min(1,(innerWidth-24)/1440);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(880*s+40)+'px'}
+addEventListener('resize',fit);fit();
+
+/* svg fx elements */
+const tracks=$('#tracks'),cells=$('#cells'),rings=$('#rings'),marks=$('#marks');
+const T={},B={},C={},R={};
+for(const p of P){
+  T[p]=mk('path',{d:PATH[p],class:'track'});B[p]=mk('path',{d:PATH[p],class:'beam',pathLength:100});
+  tracks.append(T[p],B[p]);
+  const [x,y]=CELL[p];C[p]=mk('rect',{x,y,width:120,height:120,rx:2,class:'cell'});cells.append(C[p]);
+  const [cx,cy]=ICON[p];R[p]=mk('circle',{cx,cy,r:52,class:'ring'});rings.append(R[p]);
+}
+const MKS=MK.map(([x,y])=>{const r=mk('rect',{x,y,width:8,height:8,rx:2,class:'mk'});marks.append(r);return r});
+
+/* card tabs */
+const tabs=$('#tabs'),pill=$('#pill');
+const TB={};
+for(const p of ORDER){
+  const b=document.createElement('button');b.className='tab';b.type='button';
+  b.innerHTML=`<img width="22" height="22" alt="" src="${p.toLowerCase()}.svg">${p}`;
+  b.onclick=()=>{go(P.indexOf(p),true)};tabs.append(b);TB[p]=b;
+}
+function setTab(p){
+  for(const q of ORDER){const a=q===p;TB[q].classList.toggle('a',a);TB[q].querySelector('img').src=`${q.toLowerCase()}${a?'-a':''}.svg`}
+  const b=TB[p];pill.style.left=b.offsetLeft+'px';pill.style.width=b.offsetWidth+'px';
+}
+
+/* word measure */
+const word=$('#word');
+const meas=document.createElement('span');meas.style.cssText="position:absolute;visibility:hidden;white-space:nowrap;font:400 72px 'STK Bureau Serif',Georgia,serif;letter-spacing:-.6px";document.body.append(meas);
+const wOf=t=>{meas.textContent=t;return Math.ceil(meas.getBoundingClientRect().width/ (parseFloat(getComputedStyle(stage).transform.split(',')[0].replace('matrix(',''))||1))+2};
+function plain(t){word.textContent=t;word.style.width=wOf(t)+'px'}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const spans=t=>[...t].map(c=>`<i>${c===' '?'&nbsp;':c}</i>`).join('');
+
+async function aBlur(from,to){
+  word.innerHTML=spans(from);
+  const old=[...word.querySelectorAll('i')];
+  old.forEach((e,k)=>e.animate([{transform:'none',filter:'blur(0)',opacity:1},{transform:'translateY(-38%)',filter:'blur(10px)',opacity:0}],{duration:380,delay:k*28,easing:'cubic-bezier(.6,0,.8,.4)',fill:'forwards'}));
+  await sleep(260+old.length*28);
+  word.style.width=wOf(to)+'px';
+  word.innerHTML=spans(to);
+  [...word.querySelectorAll('i')].forEach((e,k)=>e.animate([{transform:'translateY(42%)',filter:'blur(10px)',opacity:0},{transform:'none',filter:'blur(0)',opacity:1}],{duration:520,delay:k*36,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'}));
+  await sleep(520+to.length*36);
+}
+async function aType(from,to){
+  word.innerHTML=from+'<span class="caret"></span>';
+  for(let n=from.length;n>=0;n--){word.innerHTML=from.slice(0,n)+'<span class="caret"></span>';word.style.width=(wOf(from.slice(0,n)||'')+8)+'px';await sleep(38)}
+  await sleep(160);
+  for(let n=1;n<=to.length;n++){word.innerHTML=to.slice(0,n)+'<span class="caret"></span>';word.style.width=(wOf(to.slice(0,n))+8)+'px';await sleep(70)}
+  await sleep(500);plain(to);
+}
+async function aScramble(from,to){
+  const ch='ABCDEFGHIKLMNOPRSTUVWXYZabcdefghikmnoprstuvwxyz#%&*';
+  word.style.width=wOf(to)+'px';
+  const L=Math.max(from.length,to.length),steps=16;
+  for(let s=0;s<=steps;s++){
+    let out='';for(let k=0;k<L;k++){const done=k<to.length&&s/steps>k/L;out+=done?to[k]:(k<to.length||s<steps/2?ch[Math.random()*ch.length|0]:'')}
+    word.textContent=out.slice(0,Math.max(to.length, Math.round(from.length+(to.length-from.length)*s/steps)));await sleep(42);
+  }
+  plain(to);
+}
+async function aWipe(from,to){
+  word.innerHTML=from;
+  await word.animate([{opacity:1,filter:'blur(0)'},{opacity:0,filter:'blur(6px)'}],{duration:260,fill:'forwards'}).finished;
+  word.style.width=wOf(to)+'px';
+  word.innerHTML=`<span class="in">${to}</span><span class="sweep"></span>`;
+  word.animate([{opacity:0},{opacity:1}],{duration:1,fill:'forwards'});
+  const w=wOf(to);
+  word.querySelector('.in').animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:700,easing:'cubic-bezier(.6,.05,.3,1)',fill:'both'});
+  word.querySelector('.sweep').animate([{left:'-20px',opacity:1},{left:w+'px',opacity:1},{left:w+'px',opacity:0}],{duration:800,easing:'cubic-bezier(.6,.05,.3,1)',fill:'both'});
+  await sleep(820);plain(to);
+}
+const ANIM={blur:aBlur,type:aType,scramble:aScramble,wipe:aWipe};
+
+function light(p){
+  document.querySelectorAll('.ico').forEach(g=>g.classList.toggle('on',g.dataset.p===p));
+  const fx=st.fx,useB=fx==='beam'||fx==='all',useR=fx==='ring'||fx==='all',useC=fx==='cell'||fx==='all';
+  for(const q of P){
+    T[q].classList.toggle('on',useB&&q===p);
+    B[q].classList.remove('run');R[q].classList.remove('run');
+    C[q].classList.toggle('on',useC&&q===p);
+  }
+  void document.body.offsetWidth;
+  if(useB)B[p].classList.add('run');
+  if(useR)R[p].classList.add('run');
+  if(fx==='all'){MKS.slice(4,8).forEach((m,k)=>{m.classList.remove('flash');void m.offsetWidth;setTimeout(()=>m.classList.add('flash'),900+k*60)})}
+}
+
+async function go(n,user){
+  if(st.busy)return;st.busy=true;
+  const from=P[st.i],to=P[n];st.i=n;
+  light(to);setTab(to);
+  $('#inp').placeholder='@deinkonto';
+  if(from!==to)await ANIM[st.text](from,to);
+  st.busy=false;
+  if(user){restart(7000)}
+}
+function tick(){if(!st.paused)go((st.i+1)%P.length)}
+function restart(delay){clearInterval(st.timer);clearTimeout(st.t2);st.t2=setTimeout(()=>{st.timer=setInterval(tick,DUR)},delay||0);if(!delay)st.timer=setInterval(tick,DUR)}
+
+/* panel */
+function opts(id,list,key){
+  const box=$(id);box.innerHTML=list.map(([v,l])=>`<button data-v="${v}" class="${st[key]===v?'a':''}">${l}</button>`).join('');
+  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.v;[...box.children].forEach(c=>c.classList.toggle('a',c===b));go((st.i+1)%P.length,true)};
+}
+opts('#o-text',TEXT,'text');opts('#o-fx',FX,'fx');
+$('#pause').onclick=e=>{st.paused=!st.paused;e.target.textContent=st.paused?'Weiter':'Pause';e.target.classList.toggle('a',st.paused)};
+$('#next').onclick=()=>go((st.i+1)%P.length,true);
+$('#min').onclick=e=>{$('#panel').classList.toggle('min');e.target.textContent=$('#panel').classList.contains('min')?'+':'–'};
+
+document.fonts.ready.then(()=>{plain('TikTok');setTab('TikTok');light('TikTok');restart()});
+setTimeout(()=>{if(!word.style.width){plain('TikTok');setTab('TikTok');light('TikTok');restart()}},1500);
+}
+</script>
+</body>
+</html>
