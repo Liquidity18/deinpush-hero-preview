@@ -53,6 +53,11 @@ h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 72px/72p
 .word .caret{display:inline-block;width:3px;height:58px;margin-left:3px;background:#9AD3FF;vertical-align:-6px;animation:blink .9s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .word .sweep{position:absolute;top:6px;bottom:2px;width:26px;background:linear-gradient(90deg,transparent,#fff,transparent);filter:blur(4px);opacity:0}
+.word .slot{display:inline-block;width:0;overflow:hidden;transition:width 50ms ease-out;vertical-align:top}
+.word .slot>i{display:inline-block;white-space:pre;opacity:0;transform:translateY(-.25em) scale(1.8);transition:transform 100ms cubic-bezier(.33,1,.68,1)}
+.word .rcur{position:relative;display:inline-block;width:0;height:72px;vertical-align:top}
+.word .rcur b{position:absolute;left:4px;top:10px;width:5px;height:56px;border-radius:9px;background:rgba(221,239,255,.38);text-shadow:none;animation:rblink .5s linear infinite;transition:opacity .1s linear}
+@keyframes rblink{0%{opacity:1}20%{opacity:0}40%{opacity:1}100%{opacity:1}}
 .sub{left:240px;width:960px;top:304px;margin:0;text-align:center;font-size:18px;line-height:28px;color:#DDEFFF}
 .sub u{text-decoration:none;border-bottom:1.5px solid #4FA6FF;padding-bottom:2px}
 </style>
@@ -143,7 +148,7 @@ h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 72px/72p
 const P=['TikTok','Instagram','YouTube','Facebook','Twitch'];
 const ORDER=['Instagram','TikTok','Facebook','YouTube','Twitch'];
 const DUR=3400;
-const TEXT=[['blur','Blur-Slide (readme)'],['type','Tippen'],['scramble','Scramble'],['wipe','Wischen + Licht']];
+const TEXT=[['readme','readme 1:1'],['blur','Blur-Slide'],['type','Tippen'],['scramble','Scramble'],['wipe','Wischen + Licht']];
 const FX=[['beam','Lichtstrahl'],['ring','Ring-Puls'],['cell','Raster-Zelle'],['all','Alles'],['none','Nur Icon']];
 const ICON={Instagram:[240,120],TikTok:[1203,120],Facebook:[236,660],YouTube:[1200,660]};
 const PATH={
@@ -156,7 +161,7 @@ const MK=[[55.5,55.5],[1375.5,55.5],[55.5,715.5],[1375.5,715.5],[415.5,355.5],[1
 const $=s=>document.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
 const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-let st={i:0,text:'blur',fx:'all',paused:false,timer:null,busy:false};
+let st={i:0,text:'readme',fx:'all',paused:false,timer:null,busy:false};
 
 /* scale stage */
 const stage=$('#stage');
@@ -234,7 +239,23 @@ async function aWipe(from,to){
   word.querySelector('.sweep').animate([{left:'-20px',opacity:1},{left:w+'px',opacity:1},{left:w+'px',opacity:0}],{duration:800,easing:'cubic-bezier(.6,.05,.3,1)',fill:'both'});
   await sleep(820);plain(to);
 }
-const ANIM={blur:aBlur,type:aType,scramble:aScramble,wipe:aWipe};
+async function aReadme(from,to){
+  /* readme.com: Buchstaben-Slots 0px breit, Buchstabe erscheint mit scale(1.8)/translateY(-.25em) -> none (100ms), alle 60ms ein Buchstabe, blinkender Balken-Cursor */
+  word.style.transition='none';word.style.width='auto';
+  const mkSlots=t=>[...t].map(c=>`<span class="slot"><i>${c===' '?' ':c}</i></span>`).join('');
+  word.innerHTML=[...from].map(c=>`<span class="slot" style="width:auto;overflow:visible"><i style="opacity:1;transform:none">${c}</i></span>`).join('')+'<span class="rcur"><b></b></span>';
+  const old=[...word.querySelectorAll('.slot')];
+  for(let k=old.length-1;k>=0;k--){const e=old[k];e.style.width=e.offsetWidth+'px';e.style.overflow='hidden';void e.offsetWidth;e.style.width='0px';e.firstElementChild.style.opacity='0';await sleep(35)}
+  await sleep(220);
+  word.innerHTML=mkSlots(to)+'<span class="rcur"><b></b></span>';
+  const sl=[...word.querySelectorAll('.slot')];
+  sl.forEach((e,k)=>setTimeout(()=>{const t=e.firstElementChild;e.style.overflow='visible';t.style.opacity='1';t.style.transform='none';e.style.width=t.offsetWidth+'px';e.addEventListener('transitionend',()=>{e.style.width='auto'},{once:true})},60*k));
+  await sleep(60*(sl.length-1)+1000);
+  const c=word.querySelector('.rcur b');if(c){c.style.animation='none';c.style.opacity='0'}
+  await sleep(120);
+  word.style.transition='';word.style.width=wOf(to)+'px';word.textContent=to;
+}
+const ANIM={readme:aReadme,blur:aBlur,type:aType,scramble:aScramble,wipe:aWipe};
 
 function light(p){
   document.querySelectorAll('.ico').forEach(g=>g.classList.toggle('on',g.dataset.p===p));
