@@ -69,8 +69,6 @@ h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 72px/72p
     <defs>
       <path id="twp" d="M6.48231 2.97913L3.2085 6.25294V18.0387H7.13707V21.3125L10.4109 18.0387H13.0299L18.9228 12.1458V2.97913H6.48231ZM17.6133 11.491L14.9942 14.1101H12.3752L10.0835 16.4017V14.1101H7.13707V4.28865H17.6133V11.491Z"/>
     </defs>
-    <!-- Twitch ghost (fehlte im Raster) -->
-    <g transform="translate(1292 543) scale(2.6)" fill="none" stroke="#001260" stroke-width=".77" stroke-linejoin="round"><use href="#twp"/><path d="M15.649 6.58H14.339V10.509H15.649Z M12.048 6.58H10.738V10.509H12.048Z"/></g>
     <!-- Spuren + Strahlen -->
     <g id="tracks"></g>
     <!-- Zellen -->
@@ -80,7 +78,6 @@ h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 72px/72p
     <g class="ico" data-p="TikTok"><path fill="#8FD0FF" d="M1207.51 81.5H1220.34C1221.13 85.7464 1223.19 89.6538 1226.25 92.708C1229.3 95.7623 1233.21 97.8203 1237.45 98.6111V111.444C1231.4 111.278 1225.49 109.507 1220.34 106.311V132.833C1220.34 137.91 1218.84 142.872 1216.02 147.093C1213.2 151.314 1209.19 154.604 1204.5 156.546C1199.81 158.489 1194.65 158.997 1189.67 158.007C1184.69 157.016 1180.12 154.572 1176.53 150.982C1172.94 147.393 1170.49 142.819 1169.5 137.841C1168.51 132.862 1169.02 127.701 1170.96 123.011C1172.91 118.321 1176.19 114.313 1180.42 111.492C1184.64 108.672 1189.6 107.167 1194.68 107.167V120.856C1192.35 121.022 1190.12 121.864 1188.27 123.277C1186.42 124.69 1185.01 126.613 1184.24 128.811C1183.46 131.009 1183.34 133.386 1183.9 135.651C1184.45 137.915 1185.65 139.969 1187.36 141.559C1189.06 143.15 1191.19 144.209 1193.49 144.606C1195.79 145.003 1198.15 144.721 1200.29 143.794C1202.43 142.868 1204.25 141.337 1205.53 139.39C1206.82 137.443 1207.5 135.165 1207.51 132.833V81.5Z"/></g>
     <g class="ico" data-p="Facebook"><path fill="#8FD0FF" d="M258.2 612.4H247C235.1 612.4 227.4 620.1 227.4 632V644.6H214.8V660H227.4V707.6H242.8V660H255.4L258.2 644.6H242.8V633.4C242.8 631.02 244.62 629.2 247 629.2H258.2V612.4Z"/></g>
     <g class="ico" data-p="YouTube"><path fill="#8FD0FF" d="M1174.12 629.358H1225.88C1235.86 629.358 1244 637.529 1244 647.516V672.484C1244 682.471 1235.86 690.642 1225.88 690.642H1174.12C1164.14 690.642 1156 682.471 1156 672.484V647.516C1156 637.529 1164.14 629.358 1174.12 629.358Z"/><path fill="#010343" d="M1192.06 646.949L1213.62 660L1192.06 673.051Z"/></g>
-    <g class="ico" data-p="Twitch"><g transform="translate(1292 543) scale(2.6)" fill="#8FD0FF"><use href="#twp"/><path d="M15.649 6.58H14.339V10.509H15.649Z M12.048 6.58H10.738V10.509H12.048Z"/></g></g>
     <g id="rings"></g>
     <!-- Ecken-Marker -->
     <g id="marks" fill="#00B2FF"></g>
@@ -112,8 +109,8 @@ h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 72px/72p
   </div>
   <div class="ben"><span><img src="lock-slash.svg" width="16" height="16" alt="">Kein Passwort nötig</span><span><img src="flash.svg" width="16" height="16" alt="">In 2 Minuten eingerichtet</span><span><img src="calendar.svg" width="16" height="16" alt="">30 Tage Garantie</span></div>
   <div class="sp">
-    <img src="dp-tile.svg" width="48" height="48" alt="" style="left:542px;top:602px">
-    <img src="rating-pill.svg" width="72" height="24" alt="" style="left:598px;top:607px">
+    <img src="dp-tile.svg" width="48" height="48" alt="" style="left:546px;top:606px">
+    <img src="rating-pill.svg" width="72" height="24" alt="" style="left:602px;top:611px">
     <span style="left:602px;top:639px;color:#fff;white-space:nowrap">1.137 <em>Bewertungen</em></span>
     <i style="left:715px;top:602px;width:1px;height:48px;background:#001E7A"></i>
     <img src="avatar-strip.webp" alt="" style="left:727px;top:606px;height:31px;width:auto">
@@ -148,14 +145,13 @@ const ORDER=['Instagram','TikTok','Facebook','YouTube','Twitch'];
 const DUR=3400;
 const TEXT=[['blur','Blur-Slide (readme)'],['type','Tippen'],['scramble','Scramble'],['wipe','Wischen + Licht']];
 const FX=[['beam','Lichtstrahl'],['ring','Ring-Puls'],['cell','Raster-Zelle'],['all','Alles'],['none','Nur Icon']];
-const ICON={Instagram:[240,120],TikTok:[1203,120],Facebook:[236,660],YouTube:[1200,660],Twitch:[1320,571]};
+const ICON={Instagram:[240,120],TikTok:[1203,120],Facebook:[236,660],YouTube:[1200,660]};
 const PATH={
  Instagram:'M240 160V480H436',
  TikTok:'M1200 160V480H1004',
  Facebook:'M240 612V480H436',
- YouTube:'M1200 628V480H1004',
- Twitch:'M1292 571H1200V480H1004'};
-const CELL={Instagram:[180,60],TikTok:[1140,60],Facebook:[180,600],YouTube:[1140,600],Twitch:[1260,511]};
+ YouTube:'M1200 628V480H1004'};
+const CELL={Instagram:[180,60],TikTok:[1140,60],Facebook:[180,600],YouTube:[1140,600]};
 const MK=[[55.5,55.5],[1375.5,55.5],[55.5,715.5],[1375.5,715.5],[415.5,355.5],[1015.5,355.5],[415.5,535.5],[1015.5,535.5],[475.5,595.5],[955.5,595.5]];
 const $=s=>document.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
@@ -171,6 +167,7 @@ addEventListener('resize',fit);fit();
 const tracks=$('#tracks'),cells=$('#cells'),rings=$('#rings'),marks=$('#marks');
 const T={},B={},C={},R={};
 for(const p of P){
+  if(!PATH[p])continue;
   T[p]=mk('path',{d:PATH[p],class:'track'});B[p]=mk('path',{d:PATH[p],class:'beam',pathLength:100});
   tracks.append(T[p],B[p]);
   const [x,y]=CELL[p];C[p]=mk('rect',{x,y,width:120,height:120,rx:2,class:'cell'});cells.append(C[p]);
@@ -243,13 +240,14 @@ function light(p){
   document.querySelectorAll('.ico').forEach(g=>g.classList.toggle('on',g.dataset.p===p));
   const fx=st.fx,useB=fx==='beam'||fx==='all',useR=fx==='ring'||fx==='all',useC=fx==='cell'||fx==='all';
   for(const q of P){
+    if(!T[q])continue;
     T[q].classList.toggle('on',useB&&q===p);
     B[q].classList.remove('run');R[q].classList.remove('run');
     C[q].classList.toggle('on',useC&&q===p);
   }
   void document.body.offsetWidth;
-  if(useB)B[p].classList.add('run');
-  if(useR)R[p].classList.add('run');
+  if(useB&&B[p])B[p].classList.add('run');
+  if(useR&&R[p])R[p].classList.add('run');
   if(fx==='all'){MKS.slice(4,8).forEach((m,k)=>{m.classList.remove('flash');void m.offsetWidth;setTimeout(()=>m.classList.add('flash'),900+k*60)})}
 }
 
