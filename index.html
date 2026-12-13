@@ -55,13 +55,19 @@ h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 68px/72p
 .word .caret{display:inline-block;width:3px;height:54px;margin-left:3px;background:#9AD3FF;vertical-align:-6px;animation:blink .9s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .word .sweep{position:absolute;top:6px;bottom:2px;width:26px;background:linear-gradient(90deg,transparent,#fff,transparent);filter:blur(4px);opacity:0}
+.rb{fill:none;stroke:#8FD0FF;stroke-width:1.5;stroke-linecap:round;opacity:0}
+.rdot{fill:#010343;stroke:#8FD0FF;stroke-width:1;opacity:0;transition:opacity .2s ease-in-out}
+.rdot.on{opacity:1}
+.sub u{position:relative;text-decoration:none;border:0;padding:0}
+.sub u .ul{position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:6px;background:rgba(79,166,255,.35);overflow:hidden}
+.sub u .ul i{position:absolute;top:0;height:100%;width:20px;border-radius:6px;background:#8FD0FF;left:-20px}
 .word .slot{display:inline-block;width:0;overflow:hidden;transition:width 50ms ease-out;vertical-align:top}
 .word .slot>i{display:inline-block;white-space:pre;opacity:0;transform:translateY(-.25em) scale(1.8);transition:transform 100ms cubic-bezier(.33,1,.68,1)}
 .word .rcur{position:relative;display:inline-block;width:0;height:72px;vertical-align:top}
 .word .rcur b{position:absolute;left:4px;top:10px;width:5px;height:56px;border-radius:9px;background:rgba(221,239,255,.38);text-shadow:none;animation:rblink .5s linear infinite;transition:opacity .1s linear}
 @keyframes rblink{0%{opacity:1}20%{opacity:0}40%{opacity:1}100%{opacity:1}}
 .sub{left:240px;width:960px;top:304px;margin:0;text-align:center;font-size:18px;line-height:28px;color:#DDEFFF}
-.sub u{text-decoration:none;border-bottom:1.5px solid #4FA6FF;padding-bottom:2px}
+
 </style>
 <div class="wrap"><div class="stage" id="stage">
 <header>
@@ -85,13 +91,13 @@ h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 68px/72p
     <g class="ico" data-p="TikTok"><path fill="#8FD0FF" d="M1207.51 81.5H1220.34C1221.13 85.7464 1223.19 89.6538 1226.25 92.708C1229.3 95.7623 1233.21 97.8203 1237.45 98.6111V111.444C1231.4 111.278 1225.49 109.507 1220.34 106.311V132.833C1220.34 137.91 1218.84 142.872 1216.02 147.093C1213.2 151.314 1209.19 154.604 1204.5 156.546C1199.81 158.489 1194.65 158.997 1189.67 158.007C1184.69 157.016 1180.12 154.572 1176.53 150.982C1172.94 147.393 1170.49 142.819 1169.5 137.841C1168.51 132.862 1169.02 127.701 1170.96 123.011C1172.91 118.321 1176.19 114.313 1180.42 111.492C1184.64 108.672 1189.6 107.167 1194.68 107.167V120.856C1192.35 121.022 1190.12 121.864 1188.27 123.277C1186.42 124.69 1185.01 126.613 1184.24 128.811C1183.46 131.009 1183.34 133.386 1183.9 135.651C1184.45 137.915 1185.65 139.969 1187.36 141.559C1189.06 143.15 1191.19 144.209 1193.49 144.606C1195.79 145.003 1198.15 144.721 1200.29 143.794C1202.43 142.868 1204.25 141.337 1205.53 139.39C1206.82 137.443 1207.5 135.165 1207.51 132.833V81.5Z"/></g>
     <g class="ico" data-p="Facebook"><path fill="#8FD0FF" d="M258.2 612.4H247C235.1 612.4 227.4 620.1 227.4 632V644.6H214.8V660H227.4V707.6H242.8V660H255.4L258.2 644.6H242.8V633.4C242.8 631.02 244.62 629.2 247 629.2H258.2V612.4Z"/></g>
     <g class="ico" data-p="YouTube"><path fill="#8FD0FF" d="M1174.12 629.358H1225.88C1235.86 629.358 1244 637.529 1244 647.516V672.484C1244 682.471 1235.86 690.642 1225.88 690.642H1174.12C1164.14 690.642 1156 682.471 1156 672.484V647.516C1156 637.529 1164.14 629.358 1174.12 629.358Z"/><path fill="#010343" d="M1192.06 646.949L1213.62 660L1192.06 673.051Z"/></g>
-    <g id="rings"></g>
+    <g id="rings"></g><g id="rbeams"></g>
     <!-- Ecken-Marker -->
     <g id="marks" fill="#00B2FF"></g>
   </svg>
   <div class="badge"><span><img src="star-icon.svg" width="16" height="16" alt="">KI-Marketingplattform</span></div>
   <h1>Wachse auf <span class="word" id="word">TikTok</span><br>mit KI-Tools</h1>
-  <p class="sub">Verbinde dein Konto und starte deinen <u>KI-Workflow</u> für Social Media</p>
+  <p class="sub">Verbinde dein Konto und starte deinen <u>KI-Workflow<span class="ul"><i id="uls"></i></span></u> für Social Media</p>
 <style>
 .card{left:436px;top:388px;width:568px;height:124px;background:#fff;border-radius:20px;box-shadow:0 30px 70px -30px rgba(0,0,20,.8);font-family:Inter,'STK Bureau Sans',sans-serif}
 .tabs{position:absolute;left:8px;top:8px;width:552px;height:44px;border-radius:12px;background:#F3F4F7;box-shadow:inset 0 0 0 1px #ECEDF2;display:flex;align-items:center;padding:0 4px;gap:4px}
@@ -241,9 +247,27 @@ async function aReadme(from,to){
 }
 const ANIM={readme:aReadme,blur:aBlur,type:aType,scramble:aScramble,wipe:aWipe};
 
+/* readme-Strahl: kurzes Lichtsegment läuft über die Rasterlinie zum Verbindungspunkt (easeInOut 0.9-1.3s), Punkte blenden 0.2s ein und nach 600ms aus */
+const RB={
+ Instagram:{d:'M300 120H336C342 120 348 117.5 352.5 113',dots:[[352.5,113],[365.5,126]],dur:900},
+ TikTok:{d:'M1140 120H1103C1097 120 1091 117.5 1086 113',dots:[[1086,113],[1073,126]],dur:900},
+ Facebook:{d:'M300 600V359H336C342 359 348 361.5 352.5 366',dots:[[352.5,366],[365.5,353]],dur:1300},
+ YouTube:{d:'M1140 600V359H1103C1097 359 1091 361.5 1086 366',dots:[[1086,366],[1073,353]],dur:1300}};
+const rbG=document.getElementById('rbeams');const RBE={};
+for(const p in RB){const g=mk('g',{});const path=mk('path',{d:RB[p].d,class:'rb'});const ln=mk('line',{x1:RB[p].dots[0][0],y1:RB[p].dots[0][1],x2:RB[p].dots[1][0],y2:RB[p].dots[1][1],class:'rb'});g.append(path,ln);const ds=RB[p].dots.map(([cx,cy])=>{const c=mk('circle',{cx,cy,r:3.5,class:'rdot'});g.append(c);return c});rbG.append(g);RBE[p]={path,ln,ds}}
+const easeIO=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+function beamRun(p){const e=RBE[p];if(!e)return;const L=e.path.getTotalLength(),seg=30;e.path.style.strokeDasharray=`${seg} ${L+seg}`;e.path.style.opacity=1;
+  e.ds.forEach(d=>d.classList.add('on'));setTimeout(()=>e.ds.forEach(d=>d.classList.remove('on')),600+RB[p].dur*0.6);
+  const t0=performance.now(),D=RB[p].dur;
+  const step=now=>{const t=Math.min(1,(now-t0)/D),k=easeIO(t);e.path.style.strokeDashoffset=seg-(L+seg)*k;if(t<1)requestAnimationFrame(step);else{e.path.style.opacity=0;const Ll=Math.hypot(13,13);e.ln.style.strokeDasharray=`${Ll}`;e.ln.style.strokeDashoffset=Ll;e.ln.style.opacity=1;e.ln.animate([{strokeDashoffset:Ll},{strokeDashoffset:0}],{duration:250,easing:'ease-out',fill:'forwards'}).finished.then(()=>setTimeout(()=>{e.ln.style.opacity=0},300))}};requestAnimationFrame(step)}
+/* readme-Unterstrich: 20px-Segment läuft von -20px bis 100% (ease-out ~450ms), Zyklus 2.2s */
+const uls=document.getElementById('uls');
+function ulRun(){if(!uls)return;const w=uls.parentElement.offsetWidth;uls.animate([{left:'-20px',opacity:1},{left:w+'px',opacity:1}],{duration:450,easing:'cubic-bezier(.33,1,.68,1)',fill:'forwards'})}
+setTimeout(()=>{ulRun();setInterval(ulRun,2200)},1000);
 function light(p){
   document.querySelectorAll('.ico').forEach(g=>g.classList.toggle('on',g.dataset.p===p));
   for(const q of P){if(C[q])C[q].classList.toggle('on',q===p)}
+  beamRun(p);
 }
 
 async function go(n,user){
