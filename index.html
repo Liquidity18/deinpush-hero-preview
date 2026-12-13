@@ -29,8 +29,10 @@ header .cta{background:var(--blue);color:#fff;padding:10px 18px;border-radius:99
 .bg{left:0;top:0;width:1440px;height:780px}
 .glow{left:50%;top:-260px;width:1000px;height:560px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(79,166,255,.28),transparent);pointer-events:none}
 .fx{left:0;top:0;width:1440px;height:780px;pointer-events:none;overflow:visible}
-.ico{opacity:0;transition:opacity .45s ease,filter .45s ease;filter:drop-shadow(0 0 0 rgba(143,208,255,0))}
-.ico.on{opacity:1;filter:drop-shadow(0 0 14px rgba(143,208,255,.75)) drop-shadow(0 0 32px rgba(79,166,255,.45))}
+.ico{opacity:0;transition:opacity .45s ease}
+.crs{stroke:#8FD0FF;stroke-width:1;opacity:0;transition:opacity .45s ease}
+.crs.on{opacity:1}
+.ico.on{opacity:1}
 .beam{fill:none;stroke:var(--sky);stroke-width:2;stroke-linecap:round;stroke-dasharray:0 100;opacity:0;filter:drop-shadow(0 0 6px #8FD0FF)}
 .beam.run{opacity:1;animation:beam 1.3s cubic-bezier(.6,.05,.3,1) forwards}
 @keyframes beam{0%{stroke-dasharray:0 100;stroke-dashoffset:0}45%{stroke-dasharray:28 100;stroke-dashoffset:-10}100%{stroke-dasharray:14 100;stroke-dashoffset:-100}}
@@ -139,7 +141,6 @@ h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 72px/72p
 <div class="panel" id="panel">
   <h3>Hero-Animation <button class="x" id="min">–</button></h3>
   <div class="grp"><div class="lbl">Textwechsel</div><div class="opts" id="o-text"></div></div>
-  <div class="grp"><div class="lbl">Hintergrund-Effekt</div><div class="opts" id="o-fx"></div></div>
   <div class="grp"><div class="opts"><button id="pause">Pause</button><button id="next">Nächste Plattform →</button></div></div>
 </div>
 
@@ -148,7 +149,7 @@ h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 72px/72p
 const P=['TikTok','Instagram','YouTube','Facebook','Twitch'];
 const ORDER=['Instagram','TikTok','Facebook','YouTube','Twitch'];
 const DUR=3400;
-const TEXT=[['readme','readme 1:1'],['blur','Blur-Slide'],['type','Tippen'],['scramble','Scramble'],['wipe','Wischen + Licht']];
+const TEXT=[['blur','Blur-Slide'],['type','Tippen'],['scramble','Scramble'],['wipe','Wischen + Licht']];
 const FX=[['beam','Lichtstrahl'],['ring','Ring-Puls'],['cell','Raster-Zelle'],['all','Alles'],['none','Nur Icon']];
 const ICON={Instagram:[240,120],TikTok:[1203,120],Facebook:[236,660],YouTube:[1200,660]};
 const PATH={
@@ -161,7 +162,7 @@ const MK=[[55.5,55.5],[1375.5,55.5],[55.5,715.5],[1375.5,715.5],[415.5,355.5],[1
 const $=s=>document.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
 const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-let st={i:0,text:'readme',fx:'all',paused:false,timer:null,busy:false};
+let st={i:0,text:'blur',fx:'all',paused:false,timer:null,busy:false};
 
 /* scale stage */
 const stage=$('#stage');
@@ -175,7 +176,7 @@ for(const p of P){
   if(!PATH[p])continue;
   T[p]=mk('path',{d:PATH[p],class:'track'});B[p]=mk('path',{d:PATH[p],class:'beam',pathLength:100});
   tracks.append(T[p],B[p]);
-  const [x,y]=CELL[p];C[p]=mk('rect',{x,y,width:120,height:120,rx:2,class:'cell'});cells.append(C[p]);
+  const [x,y]=CELL[p];C[p]=mk('path',{class:'crs',d:[[x,y],[x+120,y],[x,y+120],[x+120,y+120]].map(([a,b])=>`M${a-0.5} ${b-4.5}v8M${a-4.5} ${b-0.5}h8`).join('')});cells.append(C[p]);
   const [cx,cy]=ICON[p];R[p]=mk('circle',{cx,cy,r:52,class:'ring'});rings.append(R[p]);
 }
 const MKS=MK.map(([x,y])=>{const r=mk('rect',{x,y,width:8,height:8,rx:2,class:'mk'});marks.append(r);return r});
@@ -259,17 +260,7 @@ const ANIM={readme:aReadme,blur:aBlur,type:aType,scramble:aScramble,wipe:aWipe};
 
 function light(p){
   document.querySelectorAll('.ico').forEach(g=>g.classList.toggle('on',g.dataset.p===p));
-  const fx=st.fx,useB=fx==='beam'||fx==='all',useR=fx==='ring'||fx==='all',useC=fx==='cell'||fx==='all';
-  for(const q of P){
-    if(!T[q])continue;
-    T[q].classList.toggle('on',useB&&q===p);
-    B[q].classList.remove('run');R[q].classList.remove('run');
-    C[q].classList.toggle('on',useC&&q===p);
-  }
-  void document.body.offsetWidth;
-  if(useB&&B[p])B[p].classList.add('run');
-  if(useR&&R[p])R[p].classList.add('run');
-  if(fx==='all'){MKS.slice(4,8).forEach((m,k)=>{m.classList.remove('flash');void m.offsetWidth;setTimeout(()=>m.classList.add('flash'),900+k*60)})}
+  for(const q of P){if(C[q])C[q].classList.toggle('on',q===p)}
 }
 
 async function go(n,user){
@@ -289,7 +280,7 @@ function opts(id,list,key){
   const box=$(id);box.innerHTML=list.map(([v,l])=>`<button data-v="${v}" class="${st[key]===v?'a':''}">${l}</button>`).join('');
   box.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.v;[...box.children].forEach(c=>c.classList.toggle('a',c===b));go((st.i+1)%P.length,true)};
 }
-opts('#o-text',TEXT,'text');opts('#o-fx',FX,'fx');
+opts('#o-text',TEXT,'text');
 $('#pause').onclick=e=>{st.paused=!st.paused;e.target.textContent=st.paused?'Weiter':'Pause';e.target.classList.toggle('a',st.paused)};
 $('#next').onclick=()=>go((st.i+1)%P.length,true);
 $('#min').onclick=e=>{$('#panel').classList.toggle('min');e.target.textContent=$('#panel').classList.contains('min')?'+':'–'};
