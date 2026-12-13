@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Interaktive Vorschau von Header und Hero einer Social-Media-Wachstumsseite auf dunkelblauem Raster. Die Plattform im Titel wechselt animiert, das passende Plattform-Icon im Hintergrund leuchtet auf und ein Lichtstrahl läuft zur Eingabekarte. Unten rechts lassen sich verschiedene Text- und Effekt-Animationen umschalten.">
 <style>
 @font-face{font-family:'STK Bureau Serif';src:url(STKBureauSerif-Regular.woff2) format('woff2')}
+@font-face{font-family:'STK Bureau Sans Book';font-weight:300;src:url(STKBureauSans-Book.woff2) format('woff2')}
 @font-face{font-family:'STK Bureau Sans';src:url(STKBureauSans-Regular.woff2) format('woff2')}
 :root{color-scheme:light;--navy:#010343;--sky:#8FD0FF;--blue:#0077FF;--mut:#647DD7}
 *{box-sizing:border-box}
@@ -72,7 +73,10 @@ h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 68px/72p
 .sub{left:240px;width:960px;top:304px;margin:0;text-align:center;font-size:18px;line-height:28px;color:#DDEFFF}
 
 /* LG-CSS */
-.lg{position:relative;width:1440px;height:660px;margin-top:76px}
+.lg{position:relative;width:1440px;height:660px;margin-top:60px;z-index:0}
+.hero{z-index:1}
+.stage{position:relative}
+.sidet{font:500 12px ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.24px;fill:#B9C2D8;text-transform:uppercase}
 .lg>*{position:absolute}
 .lg .lgsvg{left:0;top:0;width:1440px;height:660px;pointer-events:none;overflow:visible}
 .lg .lgsvg.top{z-index:3}
@@ -81,11 +85,11 @@ h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 68px/72p
 .lgx.eb{display:flex;align-items:center;padding-left:38px;font:500 12px/16px ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.24px;color:var(--blue);text-transform:uppercase}
 .lgx.hd{padding:28px 120px 0 38px;margin:0;font:400 26px/34px 'STK Bureau Serif',Georgia,serif;letter-spacing:-.26px;color:#00104B}
 .lgx.hd em{font-style:normal;color:var(--blue)}
-.lgx.bd{padding:24px 26px 0 26px;margin:0;font-size:17px;line-height:26px;color:#4B5678}
+.lgx.bd{padding:24px 26px 0 26px;margin:0;font:300 17px/26px 'STK Bureau Sans Book','STK Bureau Sans',sans-serif;color:#4B5678}
 .lgc{overflow:hidden}
 .lgb{position:absolute;left:0;top:0;width:241px;height:121px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff;z-index:0}
-.lgo{flex:none;width:240px;height:120px;display:flex;align-items:center;justify-content:center;gap:10px;color:#A3ACC6;font:600 19px/1 'STK Bureau Sans',system-ui,sans-serif;letter-spacing:-.2px}
-.lgo svg{flex:none}
+.lgo{flex:none;width:240px;height:120px;display:flex;align-items:center;justify-content:center}
+.lgo img{width:104px;height:auto;display:block}
 /* /LG-CSS */
 </style>
 <div class="wrap"><div class="stage" id="stage">
@@ -150,7 +154,7 @@ h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 68px/72p
   </div>
 </section>
 <section class="lg" id="lg" aria-label="Kunden">
-<svg class="lgsvg" viewBox="0 0 1440 660" aria-hidden="true"><path fill="#EAEEF6" d="M119 0h1v660h-1zM179 0h1v660h-1zM239 0h1v660h-1zM299 0h1v660h-1zM359 0h1v660h-1zM419 0h1v660h-1zM479 0h1v660h-1zM539 0h1v660h-1zM599 0h1v660h-1zM659 0h1v660h-1zM719 0h1v660h-1zM779 0h1v660h-1zM839 0h1v660h-1zM899 0h1v660h-1zM959 0h1v660h-1zM1019 0h1v660h-1zM1079 0h1v660h-1zM1139 0h1v660h-1zM1199 0h1v660h-1zM1259 0h1v660h-1zM1319 0h1v660h-1zM119 -1h1201v1h-1201zM119 59h1201v1h-1201zM119 119h1201v1h-1201zM119 179h1201v1h-1201zM119 239h1201v1h-1201zM119 299h1201v1h-1201zM119 359h1201v1h-1201zM119 419h1201v1h-1201zM119 479h1201v1h-1201zM119 539h1201v1h-1201zM119 599h1201v1h-1201zM119 659h1201v1h-1201z"/><rect x="0" y="659" width="1440" height="1" fill="#EAEEF6"/><g transform="translate(-0.5357142857142776 56.25) scale(1.0714285714285714)" fill="none" stroke="#EAEEF6" stroke-width="0.933" stroke-linecap="round"><path d="M112.5 3.5L88.5 3.5C77.2989 3.5 71.6984 3.5 67.4202 5.67987C63.6569 7.59734 60.5973 10.6569 58.6799 14.4202C56.5 18.6984 56.5 24.299 56.5 35.5V83.5C56.5 94.7011 56.5 100.302 58.6799 104.58C60.5973 108.343 63.6569 111.403 67.4202 113.32C71.6984 115.5 77.299 115.5 88.5 115.5H112.5"/><path d="M112.5 339.5L88.5 339.5C77.2989 339.5 71.6984 339.5 67.4202 341.68C63.6569 343.597 60.5973 346.657 58.6799 350.42C56.5 354.698 56.5 360.299 56.5 371.5V419.5C56.5 430.701 56.5 436.302 58.6799 440.58C60.5973 444.343 63.6569 447.403 67.4202 449.32C71.6984 451.5 77.299 451.5 88.5 451.5H112.5"/><path d="M112.5 59.5L51.7 59.5C33.7783 59.5 24.8175 59.5 17.9723 62.9878C11.9511 66.0557 7.05574 70.9511 3.98779 76.9723C0.5 83.8175 0.5 92.7783 0.5 110.7V344.3C0.5 362.222 0.5 371.183 3.98779 378.028C7.05574 384.049 11.9511 388.944 17.9723 392.012C24.8175 395.5 33.7783 395.5 51.7 395.5H112.5"/></g><g transform="translate(1440.5357142857142 56.25) scale(-1.0714285714285714 1.0714285714285714)" fill="none" stroke="#EAEEF6" stroke-width="0.933" stroke-linecap="round"><path d="M112.5 3.5L88.5 3.5C77.2989 3.5 71.6984 3.5 67.4202 5.67987C63.6569 7.59734 60.5973 10.6569 58.6799 14.4202C56.5 18.6984 56.5 24.299 56.5 35.5V83.5C56.5 94.7011 56.5 100.302 58.6799 104.58C60.5973 108.343 63.6569 111.403 67.4202 113.32C71.6984 115.5 77.299 115.5 88.5 115.5H112.5"/><path d="M112.5 339.5L88.5 339.5C77.2989 339.5 71.6984 339.5 67.4202 341.68C63.6569 343.597 60.5973 346.657 58.6799 350.42C56.5 354.698 56.5 360.299 56.5 371.5V419.5C56.5 430.701 56.5 436.302 58.6799 440.58C60.5973 444.343 63.6569 447.403 67.4202 449.32C71.6984 451.5 77.299 451.5 88.5 451.5H112.5"/><path d="M112.5 59.5L51.7 59.5C33.7783 59.5 24.8175 59.5 17.9723 62.9878C11.9511 66.0557 7.05574 70.9511 3.98779 76.9723C0.5 83.8175 0.5 92.7783 0.5 110.7V344.3C0.5 362.222 0.5 371.183 3.98779 378.028C7.05574 384.049 11.9511 388.944 17.9723 392.012C24.8175 395.5 33.7783 395.5 51.7 395.5H112.5"/></g></svg>
+<svg class="lgsvg" viewBox="0 0 1440 660" aria-hidden="true"><path fill="#EAEEF6" d="M119 -840h1v1500h-1zM179 -840h1v1500h-1zM239 -840h1v1500h-1zM299 -840h1v1500h-1zM359 -840h1v1500h-1zM419 -840h1v1500h-1zM479 -840h1v1500h-1zM539 -840h1v1500h-1zM599 -840h1v1500h-1zM659 -840h1v1500h-1zM719 -840h1v1500h-1zM779 -840h1v1500h-1zM839 -840h1v1500h-1zM899 -840h1v1500h-1zM959 -840h1v1500h-1zM1019 -840h1v1500h-1zM1079 -840h1v1500h-1zM1139 -840h1v1500h-1zM1199 -840h1v1500h-1zM1259 -840h1v1500h-1zM1319 -840h1v1500h-1zM119 -841h1201v1h-1201zM119 -781h1201v1h-1201zM119 -721h1201v1h-1201zM119 -661h1201v1h-1201zM119 -601h1201v1h-1201zM119 -541h1201v1h-1201zM119 -481h1201v1h-1201zM119 -421h1201v1h-1201zM119 -361h1201v1h-1201zM119 -301h1201v1h-1201zM119 -241h1201v1h-1201zM119 -181h1201v1h-1201zM119 -121h1201v1h-1201zM119 -61h1201v1h-1201zM119 -1h1201v1h-1201zM119 59h1201v1h-1201zM119 119h1201v1h-1201zM119 179h1201v1h-1201zM119 239h1201v1h-1201zM119 299h1201v1h-1201zM119 359h1201v1h-1201zM119 419h1201v1h-1201zM119 479h1201v1h-1201zM119 539h1201v1h-1201zM119 599h1201v1h-1201zM119 659h1201v1h-1201z"/><rect x="0" y="659" width="1440" height="1" fill="#EAEEF6"/><g transform="translate(-0.5357142857142776 56.25) scale(1.0714285714285714)" fill="none" stroke="#EAEEF6" stroke-width="0.933" stroke-linecap="round"><path d="M112.5 3.5L88.5 3.5C77.2989 3.5 71.6984 3.5 67.4202 5.67987C63.6569 7.59734 60.5973 10.6569 58.6799 14.4202C56.5 18.6984 56.5 24.299 56.5 35.5V83.5C56.5 94.7011 56.5 100.302 58.6799 104.58C60.5973 108.343 63.6569 111.403 67.4202 113.32C71.6984 115.5 77.299 115.5 88.5 115.5H112.5"/><path d="M112.5 339.5L88.5 339.5C77.2989 339.5 71.6984 339.5 67.4202 341.68C63.6569 343.597 60.5973 346.657 58.6799 350.42C56.5 354.698 56.5 360.299 56.5 371.5V419.5C56.5 430.701 56.5 436.302 58.6799 440.58C60.5973 444.343 63.6569 447.403 67.4202 449.32C71.6984 451.5 77.299 451.5 88.5 451.5H112.5"/><path d="M112.5 59.5L51.7 59.5C33.7783 59.5 24.8175 59.5 17.9723 62.9878C11.9511 66.0557 7.05574 70.9511 3.98779 76.9723C0.5 83.8175 0.5 92.7783 0.5 110.7V344.3C0.5 362.222 0.5 371.183 3.98779 378.028C7.05574 384.049 11.9511 388.944 17.9723 392.012C24.8175 395.5 33.7783 395.5 51.7 395.5H112.5"/></g><g transform="translate(1440.5357142857142 56.25) scale(-1.0714285714285714 1.0714285714285714)" fill="none" stroke="#EAEEF6" stroke-width="0.933" stroke-linecap="round"><path d="M112.5 3.5L88.5 3.5C77.2989 3.5 71.6984 3.5 67.4202 5.67987C63.6569 7.59734 60.5973 10.6569 58.6799 14.4202C56.5 18.6984 56.5 24.299 56.5 35.5V83.5C56.5 94.7011 56.5 100.302 58.6799 104.58C60.5973 108.343 63.6569 111.403 67.4202 113.32C71.6984 115.5 77.299 115.5 88.5 115.5H112.5"/><path d="M112.5 339.5L88.5 339.5C77.2989 339.5 71.6984 339.5 67.4202 341.68C63.6569 343.597 60.5973 346.657 58.6799 350.42C56.5 354.698 56.5 360.299 56.5 371.5V419.5C56.5 430.701 56.5 436.302 58.6799 440.58C60.5973 444.343 63.6569 447.403 67.4202 449.32C71.6984 451.5 77.299 451.5 88.5 451.5H112.5"/><path d="M112.5 59.5L51.7 59.5C33.7783 59.5 24.8175 59.5 17.9723 62.9878C11.9511 66.0557 7.05574 70.9511 3.98779 76.9723C0.5 83.8175 0.5 92.7783 0.5 110.7V344.3C0.5 362.222 0.5 371.183 3.98779 378.028C7.05574 384.049 11.9511 388.944 17.9723 392.012C24.8175 395.5 33.7783 395.5 51.7 395.5H112.5"/></g><g fill="none" stroke="#EAEEF6" stroke-linecap="round"><path d="M0 -685.5H-36Q-56 -685.5 -56 -665.5V-585.5Q-56 -565.5 -36 -565.5H0"/><path d="M0 -333.5H-36Q-56 -333.5 -56 -313.5V-233.5Q-56 -213.5 -36 -213.5H0"/><path d="M-112 -582.0V-590.0Q-112 -626.0 -76 -626.0H-56"/><path d="M-112 -318.0V-310.0Q-112 -274.0 -76 -274.0H-56"/><rect x="-124" y="-582.0" width="24" height="264" rx="12" fill="#fff"/><circle cx="-56" cy="-626.0" r="4.5" fill="#fff"/><circle cx="-56" cy="-274.0" r="4.5" fill="#fff"/></g><text x="-112" y="-450" transform="rotate(-90 -112 -450)" text-anchor="middle" dominant-baseline="central" class="sidet">Alles für dein Social-Media-Wachstum</text><g fill="none" stroke="#EAEEF6" stroke-linecap="round"><path d="M1440 -685.5H1476Q1496 -685.5 1496 -665.5V-585.5Q1496 -565.5 1476 -565.5H1440"/><path d="M1440 -333.5H1476Q1496 -333.5 1496 -313.5V-233.5Q1496 -213.5 1476 -213.5H1440"/><path d="M1552 -582.0V-590.0Q1552 -626.0 1516 -626.0H1496"/><path d="M1552 -318.0V-310.0Q1552 -274.0 1516 -274.0H1496"/><rect x="1540" y="-582.0" width="24" height="264" rx="12" fill="#fff"/><circle cx="1496" cy="-626.0" r="4.5" fill="#fff"/><circle cx="1496" cy="-274.0" r="4.5" fill="#fff"/></g><text x="1552" y="-450" transform="rotate(90 1552 -450)" text-anchor="middle" dominant-baseline="central" class="sidet">KI-Analysen · Planung · Ergebnisse</text></svg>
 <div class="lgx eb" style="left:240px;top:0px;width:300px;height:60px">02. Unsere Kunden</div>
 <h2 class="lgx hd" style="left:240px;top:60px;width:540px;height:120px">Vertraut von Creatorn, die wissen, was Reichweite <em>bewirkt</em></h2>
 <p class="lgx bd" style="left:720px;top:120px;width:480px;height:120px">Über 25.000 Creator und Marken nutzen DeinPush, um ihre Social-Media-Präsenz mit KI-Analysen gezielt und messbar auszubauen</p>
@@ -182,7 +186,7 @@ let st={i:0,text:'blur',fx:'all',paused:false,timer:null,busy:false};
 
 /* scale stage */
 const stage=$('#stage');
-function fit(){const s=Math.min(1,(innerWidth-24)/1440);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(stage.offsetHeight*s+24)+'px'}
+function fit(){const s=Math.min(1,(innerWidth-24)/1680);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(stage.offsetHeight*s+24)+'px'}
 addEventListener('resize',()=>{fit();if(window.setTab)setTab(curTab)});fit();
 
 /* svg fx elements */
@@ -326,7 +330,7 @@ setTimeout(()=>{if(!word.style.width){plain('TikTok');setTab(curTab);light('TikT
 (function(){
 const cells=[...document.querySelectorAll('.lgc')];
 const N=12;
-const logo=i=>{const n=String(i+1).padStart(2,'0');return `<div class="lgo"><svg width="26" height="26" viewBox="0 0 26 26"><rect x=".5" y=".5" width="25" height="25" rx="7" fill="#EEF1F8" stroke="#DCE2EF"/><circle cx="13" cy="13" r="5" fill="none" stroke="#B4BCD3" stroke-width="2"/></svg>Kundenlogo ${n}</div>`};
+const logo=i=>`<div class="lgo"><img src="vogue.svg" alt="Vogue" width="104" height="27"></div>`;
 const mk=i=>{const b=document.createElement('div');b.className='lgb';b.dataset.i=i;b.innerHTML=logo(i);return b};
 const shown=cells.map((c,i)=>{c.appendChild(mk(i));return i});
 let queue=[...Array(N).keys()].filter(i=>!shown.includes(i)),last=-1;
