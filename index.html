@@ -18,12 +18,12 @@ body{margin:0;background:#fff;font:16px/1.4 'STK Bureau Sans',Inter,system-ui,sa
 <style>
 .wrap{width:100%;display:flex;justify-content:center;padding:0 0 24px}
 .stage{width:1440px;transform-origin:top center;flex:none}
-header{height:100px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:16px}
-header nav{display:flex;gap:18px;align-items:center}
+header{height:76px;padding:18px 0;box-sizing:border-box;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:16px}
+header nav{display:flex;gap:28px;align-items:center}
 header nav:first-child{justify-content:flex-end}
 header img{display:block;margin:0 40px}
 header a{color:inherit;text-decoration:none}
-header .cta{background:var(--blue);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px}
+header .cta{background:var(--blue);color:#fff;height:40px;display:flex;align-items:center;padding:0 18px;border-radius:999px;font-size:15px}
 .hero{position:relative;width:1440px;height:780px;border-radius:40px;overflow:hidden;background:var(--navy)}
 .hero>*{position:absolute}
 .bg{left:0;top:0;width:1440px;height:780px}
@@ -56,6 +56,8 @@ h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 68px/72p
 @keyframes blink{50%{opacity:0}}
 .word .sweep{position:absolute;top:6px;bottom:2px;width:26px;background:linear-gradient(90deg,transparent,#fff,transparent);filter:blur(4px);opacity:0}
 .rb{fill:none;stroke:#8FD0FF;stroke-width:1.5;stroke-linecap:round;opacity:0}
+.pfill{opacity:0;transition:opacity .45s ease}
+.pfill.on{opacity:1}
 .rdot{fill:#010343;stroke:#8FD0FF;stroke-width:1;opacity:0;transition:opacity .2s ease-in-out}
 .rdot.on{opacity:1}
 .sub u{position:relative;text-decoration:none;border:0;padding:0}
@@ -92,7 +94,7 @@ h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 68px/72p
     <g class="ico" data-p="TikTok"><path fill="#8FD0FF" d="M1207.51 81.5H1220.34C1221.13 85.7464 1223.19 89.6538 1226.25 92.708C1229.3 95.7623 1233.21 97.8203 1237.45 98.6111V111.444C1231.4 111.278 1225.49 109.507 1220.34 106.311V132.833C1220.34 137.91 1218.84 142.872 1216.02 147.093C1213.2 151.314 1209.19 154.604 1204.5 156.546C1199.81 158.489 1194.65 158.997 1189.67 158.007C1184.69 157.016 1180.12 154.572 1176.53 150.982C1172.94 147.393 1170.49 142.819 1169.5 137.841C1168.51 132.862 1169.02 127.701 1170.96 123.011C1172.91 118.321 1176.19 114.313 1180.42 111.492C1184.64 108.672 1189.6 107.167 1194.68 107.167V120.856C1192.35 121.022 1190.12 121.864 1188.27 123.277C1186.42 124.69 1185.01 126.613 1184.24 128.811C1183.46 131.009 1183.34 133.386 1183.9 135.651C1184.45 137.915 1185.65 139.969 1187.36 141.559C1189.06 143.15 1191.19 144.209 1193.49 144.606C1195.79 145.003 1198.15 144.721 1200.29 143.794C1202.43 142.868 1204.25 141.337 1205.53 139.39C1206.82 137.443 1207.5 135.165 1207.51 132.833V81.5Z"/></g>
     <g class="ico" data-p="Facebook"><path fill="#8FD0FF" d="M258.2 612.4H247C235.1 612.4 227.4 620.1 227.4 632V644.6H214.8V660H227.4V707.6H242.8V660H255.4L258.2 644.6H242.8V633.4C242.8 631.02 244.62 629.2 247 629.2H258.2V612.4Z"/></g>
     <g class="ico" data-p="YouTube"><path fill="#8FD0FF" d="M1174.12 629.358H1225.88C1235.86 629.358 1244 637.529 1244 647.516V672.484C1244 682.471 1235.86 690.642 1225.88 690.642H1174.12C1164.14 690.642 1156 682.471 1156 672.484V647.516C1156 637.529 1164.14 629.358 1174.12 629.358Z"/><path fill="#010343" d="M1192.06 646.949L1213.62 660L1192.06 673.051Z"/></g>
-    <g id="rings"></g><g id="rbeams"></g>
+    <g id="rings"></g><g id="rbeams"></g><g class="pfill" id="pf0"><path d="M97.201 422.049C98.2906 420.98 99.3949 419.7 99.3949 418.024C99.3949 416.957 98.9711 415.933 98.2168 415.179C97.4626 414.424 96.4395 414 95.3728 414C94.0857 414 93.1789 414.366 92.082 415.463C90.985 414.366 90.0782 414 88.7912 414C87.7244 414 86.7014 414.424 85.9471 415.179C85.1928 415.933 84.769 416.957 84.769 418.024C84.769 419.707 85.866 420.988 86.9629 422.049L92.082 427.171L97.201 422.049Z" fill="#8FD0FF" stroke="#8FD0FF" stroke-width="1.5" stroke-linejoin="round"/><path d="M115.409 426.439C116.805 427.155 118.411 427.349 119.937 426.986C121.463 426.623 122.809 425.726 123.733 424.457C124.657 423.189 125.097 421.632 124.975 420.067C124.853 418.502 124.177 417.033 123.067 415.923C121.958 414.813 120.489 414.136 118.925 414.014C117.361 413.892 115.805 414.333 114.538 415.257C113.27 416.181 112.374 417.528 112.01 419.055C111.647 420.582 111.841 422.188 112.557 423.585L111.095 427.902L115.409 426.439Z" fill="#8FD0FF" stroke="#8FD0FF" stroke-width="1.5" stroke-linejoin="round"/><path d="M143 372.333H157C168.667 372.333 173.333 367.667 173.333 356V342C173.333 330.333 168.667 325.667 157 325.667H143C131.333 325.667 126.667 330.333 126.667 342V356C126.667 367.667 131.333 372.333 143 372.333Z" fill="#8FD0FF" stroke="#8FD0FF" stroke-width="1.5" stroke-linejoin="round"/><path d="M128.23 365.217L139.733 357.493C141.577 356.257 144.237 356.397 145.893 357.82L146.663 358.497C148.483 360.06 151.423 360.06 153.243 358.497L162.95 350.167C164.77 348.603 167.71 348.603 169.53 350.167L173.333 353.433" fill="none" stroke="#010343" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M147.667 339.667C147.667 342.244 145.577 344.333 143 344.333C140.423 344.333 138.333 342.244 138.333 339.667C138.333 337.089 140.423 335 143 335C145.577 335 147.667 337.089 147.667 339.667Z" fill="none" stroke="#010343" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pfill" id="pf1"><path d="M1238.46 484.7C1239.62 483.565 1240.8 482.205 1240.8 480.426C1240.8 479.292 1240.35 478.205 1239.54 477.403C1238.74 476.602 1237.64 476.151 1236.5 476.151C1235.13 476.151 1234.16 476.54 1232.99 477.706C1231.82 476.54 1230.85 476.151 1229.48 476.151C1228.34 476.151 1227.24 476.602 1226.44 477.403C1225.63 478.205 1225.18 479.292 1225.18 480.426C1225.18 482.213 1226.35 483.573 1227.52 484.7L1232.99 490.139L1238.46 484.7Z" fill="#8FD0FF" stroke="#8FD0FF" stroke-width="1.5" stroke-linejoin="round"/><path d="M1262.59 489.362C1264.08 490.123 1265.79 490.329 1267.42 489.943C1269.05 489.557 1270.49 488.605 1271.48 487.258C1272.46 485.911 1272.93 484.257 1272.8 482.595C1272.67 480.933 1271.95 479.372 1270.77 478.194C1269.58 477.015 1268.01 476.296 1266.34 476.166C1264.67 476.037 1263.01 476.505 1261.66 477.487C1260.3 478.468 1259.35 479.899 1258.96 481.52C1258.57 483.142 1258.78 484.848 1259.54 486.331L1257.98 490.916L1262.59 489.362Z" fill="#8FD0FF" stroke="#8FD0FF" stroke-width="1.5" stroke-linejoin="round"/><path d="M1300.15 476.928V480.037C1293.9 480.037 1291.56 483.922 1291.56 489.362C1293.51 486.642 1296.25 485.477 1300.15 485.477V488.585L1305.62 482.757L1300.15 476.928Z" fill="#8FD0FF" stroke="#8FD0FF" stroke-width="1.5" stroke-linejoin="round"/><path d="M1267.12 379.511V369.328C1267.12 356.685 1276.07 351.507 1287.03 357.829L1295.86 362.921L1304.7 368.012C1315.66 374.334 1315.66 384.689 1304.7 391.01L1295.86 396.102L1287.03 401.194C1276.07 407.515 1267.12 402.338 1267.12 389.695V379.511Z" fill="#8FD0FF" stroke="#8FD0FF" stroke-width="1.5" stroke-linejoin="round"/></g>
     <!-- Ecken-Marker -->
     <g id="marks" fill="#00B2FF"></g>
   </svg>
@@ -126,7 +128,7 @@ h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 68px/72p
     <img src="dp-tile.svg" width="48" height="48" alt="" style="left:546px;top:606px">
     <img src="rating-pill.svg" width="72" height="24" alt="" style="left:602px;top:611px">
     <span style="left:602px;top:639px;color:#fff;white-space:nowrap">1.137 <em>Bewertungen</em></span>
-    <i style="left:715px;top:602px;width:1px;height:48px;background:#001E7A"></i>
+    <i style="left:719px;top:606px;width:1px;height:48px;background:#001E7A"></i>
     <img src="avatar-strip.webp" alt="" style="left:727px;top:606px;height:31px;width:auto">
     <span style="left:727px;top:639px;color:#fff;white-space:nowrap">25.000+ <em>Creator und Marken</em></span>
   </div>
@@ -156,7 +158,7 @@ let st={i:0,text:'blur',fx:'all',paused:false,timer:null,busy:false};
 
 /* scale stage */
 const stage=$('#stage');
-function fit(){const s=Math.min(1,(innerWidth-24)/1440);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(880*s+40)+'px'}
+function fit(){const s=Math.min(1,(innerWidth-24)/1440);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(856*s+24)+'px'}
 addEventListener('resize',()=>{fit();if(window.setTab)setTab(curTab)});fit();
 
 /* svg fx elements */
@@ -273,7 +275,7 @@ function segRun(el,D,delay){setTimeout(()=>{const L=el.getTotalLength(),seg=Math
   const step=now=>{const t=Math.min(1,(now-t0)/D),k=easeIO(t);el.style.strokeDashoffset=seg-(L+seg)*k;if(t<1)requestAnimationFrame(step);else el.style.opacity=0};requestAnimationFrame(step)},delay)}
 function postRun(group){group.forEach((el,k)=>{const L=el.getTotalLength();segRun(el,k===0?3800:Math.max(1100,Math.min(2400,L*9)),k===0?0:260+k*200)})}
 let side=Math.random()>.5?0:1;
-setTimeout(function loop(){postRun(POSTS[side]);side=1-side;setTimeout(loop,5000)},1800);
+setTimeout(function loop(){postRun(POSTS[side]);const pf=document.getElementById('pf'+side);setTimeout(()=>pf.classList.add('on'),500);setTimeout(()=>pf.classList.remove('on'),4300);side=1-side;setTimeout(loop,5000)},1800);
 function light(p){
   document.querySelectorAll('.ico').forEach(g=>g.classList.toggle('on',g.dataset.p===p));
   for(const q of P){if(C[q])C[q].classList.toggle('on',q===p)}
