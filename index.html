@@ -271,9 +271,9 @@ const POSTD=[["M85.0608 259.024H214.938C222.693 259.024 228.979 265.314 228.979 
 const POSTS=POSTD.map(arr=>arr.map(d=>{const p=mk('path',{class:'rb',d});rbG.append(p);return p}));
 function segRun(el,D,delay){setTimeout(()=>{const L=el.getTotalLength(),seg=Math.max(14,Math.min(70,L*.3));el.style.strokeDasharray=`${seg} ${L+seg}`;el.style.strokeDashoffset=seg;el.style.opacity=1;const t0=performance.now();
   const step=now=>{const t=Math.min(1,(now-t0)/D),k=easeIO(t);el.style.strokeDashoffset=seg-(L+seg)*k;if(t<1)requestAnimationFrame(step);else el.style.opacity=0};requestAnimationFrame(step)},delay)}
-function postRun(group){group.forEach((el,k)=>{const L=el.getTotalLength();segRun(el,k===0?2600:Math.max(700,Math.min(1600,L*6)),k===0?0:180+k*140)})}
+function postRun(group){group.forEach((el,k)=>{const L=el.getTotalLength();segRun(el,k===0?3800:Math.max(1100,Math.min(2400,L*9)),k===0?0:260+k*200)})}
 let side=Math.random()>.5?0:1;
-setTimeout(function loop(){postRun(POSTS[side]);side=1-side;setTimeout(loop,3600)},1800);
+setTimeout(function loop(){postRun(POSTS[side]);side=1-side;setTimeout(loop,5000)},1800);
 function light(p){
   document.querySelectorAll('.ico').forEach(g=>g.classList.toggle('on',g.dataset.p===p));
   for(const q of P){if(C[q])C[q].classList.toggle('on',q===p)}
