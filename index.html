@@ -59,6 +59,7 @@ h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 68px/72p
 .rdot{fill:#010343;stroke:#8FD0FF;stroke-width:1;opacity:0;transition:opacity .2s ease-in-out}
 .rdot.on{opacity:1}
 .sub u{position:relative;text-decoration:none;border:0;padding:0}
+.sub u{white-space:nowrap}
 .sub u .ul{position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:6px;background:rgba(79,166,255,.35);overflow:hidden}
 .sub u .ul i{position:absolute;top:0;height:100%;width:20px;border-radius:6px;background:#8FD0FF;left:-20px}
 .word .slot{display:inline-block;width:0;overflow:hidden;transition:width 50ms ease-out;vertical-align:top}
@@ -97,7 +98,7 @@ h1{left:240px;width:960px;top:144px;margin:0;text-align:center;font:400 68px/72p
   </svg>
   <div class="badge"><span><img src="star-icon.svg" width="16" height="16" alt="">KI-Marketingplattform</span></div>
   <h1>Wachse auf <span class="word" id="word">TikTok</span><br>mit KI-Tools</h1>
-  <p class="sub">Verbinde dein Konto und starte deinen <u>KI-Workflow<span class="ul"><i id="uls"></i></span></u> für Social Media</p>
+  <p class="sub">Verbinde dein <u>Konto<span class="ul"><i class="uls"></i></span></u> und starte deinen <u>KI-Workflow<span class="ul"><i class="uls"></i></span></u> für <u>Social Media<span class="ul"><i class="uls"></i></span></u></p>
 <style>
 .card{left:436px;top:388px;width:568px;height:124px;background:#fff;border-radius:20px;box-shadow:0 30px 70px -30px rgba(0,0,20,.8);font-family:Inter,'STK Bureau Sans',sans-serif}
 .tabs{position:absolute;left:8px;top:8px;width:552px;height:44px;border-radius:12px;background:#F3F4F7;box-shadow:inset 0 0 0 1px #ECEDF2;display:flex;align-items:center;padding:0 4px;gap:4px}
@@ -261,9 +262,17 @@ function beamRun(p){const e=RBE[p];if(!e)return;const L=e.path.getTotalLength(),
   const t0=performance.now(),D=RB[p].dur;
   const step=now=>{const t=Math.min(1,(now-t0)/D),k=easeIO(t);e.path.style.strokeDashoffset=seg-(L+seg)*k;if(t<1)requestAnimationFrame(step);else{e.path.style.opacity=0;const Ll=Math.hypot(13,13);e.ln.style.strokeDasharray=`${Ll}`;e.ln.style.strokeDashoffset=Ll;e.ln.style.opacity=1;e.ln.animate([{strokeDashoffset:Ll},{strokeDashoffset:0}],{duration:250,easing:'ease-out',fill:'forwards'}).finished.then(()=>setTimeout(()=>{e.ln.style.opacity=0},300))}};requestAnimationFrame(step)}
 /* readme-Unterstrich: 20px-Segment läuft von -20px bis 100% (ease-out ~450ms), Zyklus 2.2s */
-const uls=document.getElementById('uls');
-function ulRun(){if(!uls)return;const w=uls.parentElement.offsetWidth;uls.animate([{left:'-20px',opacity:1},{left:w+'px',opacity:1}],{duration:450,easing:'cubic-bezier(.33,1,.68,1)',fill:'forwards'})}
-setTimeout(()=>{ulRun();setInterval(ulRun,2200)},1000);
+const ULS=[...document.querySelectorAll('.uls')];
+function ulOne(el){const w=el.parentElement.offsetWidth;el.animate([{left:'-20px',opacity:1},{left:w+'px',opacity:1}],{duration:450,easing:'cubic-bezier(.33,1,.68,1)',fill:'forwards'})}
+function ulRun(){ULS.forEach((el,k)=>setTimeout(()=>ulOne(el),300*k))}
+setTimeout(()=>{ulRun();setInterval(ulRun,(ULS.length-1)*300+600+1000)},1000);
+/* Strahl um die Post-Karten links/rechts, abwechselnd */
+const POSTS=[mk('path',{class:'rb',d:'M85.06 259.02H214.94C222.69 259.02 228.98 265.31 228.98 273.07V446.93C228.98 454.69 222.69 460.98 214.94 460.98H85.06C77.31 460.98 71.02 454.69 71.02 446.93V273.07C71.02 265.31 77.31 259.02 85.06 259.02Z'}),mk('path',{class:'rb',d:'M1224.4 251.568H1355.6C1364.23 251.568 1371.22 258.526 1371.22 267.11V512.89C1371.22 521.474 1364.23 528.432 1355.6 528.432H1224.4C1215.77 528.432 1208.78 521.474 1208.78 512.89L1208.78 267.11C1208.78 258.526 1215.77 251.568 1224.4 251.568Z'})];
+POSTS.forEach(p=>rbG.append(p));
+function postRun(el,D){const L=el.getTotalLength(),seg=70;el.style.strokeDasharray=`${seg} ${L}`;el.style.opacity=1;const t0=performance.now();
+  const step=now=>{const t=Math.min(1,(now-t0)/D),k=easeIO(t);el.style.strokeDashoffset=seg-(L+seg)*k;if(t<1)requestAnimationFrame(step);else el.style.opacity=0};requestAnimationFrame(step)}
+let side=Math.random()>.5?0:1;
+setTimeout(function loop(){postRun(POSTS[side],2600);side=1-side;setTimeout(loop,3600)},1800);
 function light(p){
   document.querySelectorAll('.ico').forEach(g=>g.classList.toggle('on',g.dataset.p===p));
   for(const q of P){if(C[q])C[q].classList.toggle('on',q===p)}
