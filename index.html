@@ -150,7 +150,7 @@ let st={i:0,text:'blur',fx:'all',paused:false,timer:null,busy:false};
 /* scale stage */
 const stage=$('#stage');
 function fit(){const s=Math.min(1,(innerWidth-24)/1440);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(880*s+40)+'px'}
-addEventListener('resize',fit);fit();
+addEventListener('resize',()=>{fit();if(window.setTab)setTab(curTab)});fit();
 
 /* svg fx elements */
 const tracks=$('#tracks'),cells=$('#cells'),rings=$('#rings'),marks=$('#marks');
@@ -166,13 +166,13 @@ const MKS=MK.map(([x,y])=>{const r=mk('rect',{x,y,width:8,height:8,rx:2,class:'m
 
 /* card tabs */
 const tabs=$('#tabs'),pill=$('#pill');
-const TB={};
+const TB={};let curTab='Instagram';
 for(const p of ORDER){
   const b=document.createElement('button');b.className='tab';b.type='button';
   b.innerHTML=`<img width="22" height="22" alt="" src="${p.toLowerCase()}.svg">${p}`;
-  b.onclick=()=>{go(P.indexOf(p),true)};tabs.append(b);TB[p]=b;
+  b.onclick=()=>{curTab=p;setTab(p)};tabs.append(b);TB[p]=b;
 }
-function setTab(p){
+window.setTab=setTab;function setTab(p){
   for(const q of ORDER){const a=q===p;TB[q].classList.toggle('a',a);TB[q].querySelector('img').src=`${q.toLowerCase()}${a?'-a':''}.svg`}
   const b=TB[p];pill.style.left=b.offsetLeft+'px';pill.style.width=b.offsetWidth+'px';
 }
@@ -249,7 +249,7 @@ function light(p){
 async function go(n,user){
   if(st.busy)return;st.busy=true;
   const from=P[st.i],to=P[n];st.i=n;
-  light(to);setTab(to);
+  light(to);
   $('#inp').placeholder='@deinkonto';
   if(from!==to)await ANIM[st.text](from,to);
   st.busy=false;
@@ -258,8 +258,8 @@ async function go(n,user){
 function tick(){if(!st.paused)go((st.i+1)%P.length)}
 function restart(delay){clearInterval(st.timer);clearTimeout(st.t2);st.t2=setTimeout(()=>{st.timer=setInterval(tick,DUR)},delay||0);if(!delay)st.timer=setInterval(tick,DUR)}
 
-document.fonts.ready.then(()=>{plain('TikTok');setTab('TikTok');light('TikTok');restart()});
-setTimeout(()=>{if(!word.style.width){plain('TikTok');setTab('TikTok');light('TikTok');restart()}},1500);
+document.fonts.ready.then(()=>{plain('TikTok');setTab(curTab);light('TikTok');restart()});
+setTimeout(()=>{if(!word.style.width){plain('TikTok');setTab(curTab);light('TikTok');restart()}},1500);
 }
 </script>
 </body>
